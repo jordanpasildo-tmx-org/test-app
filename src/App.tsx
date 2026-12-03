@@ -28,6 +28,7 @@ function App() {
           <p className="Golden-path-badge">Golden Path</p>
           <h2>You are using the golden path</h2>
           <p className="App-description">
+            Updated automatically via GitHub push + in-cluster Tekton CI/CD!
             This microservice was scaffolded through Red Hat Developer Hub with automated in-cluster Tekton CI/CD.
           </p>
         </div>
