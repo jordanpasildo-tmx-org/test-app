@@ -1,0 +1,102 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: test-app
+  labels:
+    app.kubernetes.io/name: test-app
+    app.kubernetes.io/instance: test-app
+    app.kubernetes.io/part-of: test-app
+    app.openshift.io/runtime: react
+    backstage.io/kubernetes-id: test-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: test-app
+  template:
+    metadata:
+      labels:
+        app: test-app
+        app.kubernetes.io/name: test-app
+        app.kubernetes.io/instance: test-app
+        app.kubernetes.io/part-of: test-app
+        app.openshift.io/runtime: react
+        backstage.io/kubernetes-id: test-app
+    spec:
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        - name: test-app
+          image: image-registry.openshift-image-registry.svc:5000/jpasildo-tmx-2-dev/test-app:latest
+          imagePullPolicy: Always
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            timeoutSeconds: 3
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 2
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: test-app
+  labels:
+    app.kubernetes.io/name: test-app
+    app.kubernetes.io/part-of: test-app
+    app.openshift.io/runtime: react
+    backstage.io/kubernetes-id: test-app
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+      protocol: TCP
+  selector:
+    app: test-app
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: test-app
+  labels:
+    app.kubernetes.io/name: test-app
+    app.kubernetes.io/part-of: test-app
+    app.openshift.io/runtime: react
+    backstage.io/kubernetes-id: test-app
+spec:
+  to:
+    kind: Service
+    name: test-app
+    weight: 100
+  port:
+    targetPort: http
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect

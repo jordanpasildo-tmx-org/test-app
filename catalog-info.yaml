@@ -1,0 +1,21 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: test-app
+  description: React TypeScript frontend web application
+  annotations:
+    github.com/project-slug: jordanpasildo-tmx-org/test-app
+    backstage.io/kubernetes-id: test-app
+    backstage.io/kubernetes-namespace: jpasildo-tmx-2-dev
+    tekton.dev/pipeline: react-pipeline
+    janus-idp.io/tekton: test-app
+    backstage.io/techdocs-ref: dir:.
+  tags:
+    - react
+    - typescript
+    - frontend
+    - tekton
+spec:
+  type: website
+  lifecycle: experimental
+  owner: group:default/jordanpasildo-tmx-org
