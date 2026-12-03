@@ -28,7 +28,7 @@ function App() {
           <p className="Golden-path-badge">Golden Path</p>
           <h2>You are using the golden path</h2>
           <p className="App-description">
-            I think it works!
+            SCAN TEST!
             This microservice was scaffolded through Red Hat Developer Hub with automated in-cluster Tekton CI/CD.
           </p>
         </div>
